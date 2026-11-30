@@ -3346,7 +3346,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
   (function () {
     if (matchMedia('(hover: hover) and (pointer: fine)').matches || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
     const band = document.getElementById('band'); if (!band) return;
-    const items = { video: document.getElementById('player'), photo: document.querySelector('#photo .t-stack'), redaction: document.getElementById('bookopen') };
+    const items = { photo: document.querySelector('#photo .t-stack'), redaction: document.getElementById('bookopen') };   /* pas de relief sur le showreel au téléphone */
     let gx = null, gy = null, g0 = null, tx = null, ty = null, cx = 0, cy = 0, last = null;
     addEventListener('deviceorientation', e => {
       if (e.beta == null || e.gamma == null) return;
@@ -3354,8 +3354,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
       g0[0] += (e.beta - g0[0]) * .01; g0[1] += (e.gamma - g0[1]) * .01;   /* la position de repos suit doucement la main */
       gx = Math.max(-1, Math.min(1, (e.gamma - g0[1]) / 18)); gy = Math.max(-1, Math.min(1, (e.beta - g0[0]) / 18));
     }, { passive: true });
-    const askGyro = () => { const D = window.DeviceOrientationEvent; if (D && typeof D.requestPermission === 'function') D.requestPermission().catch(() => {}); };
-    addEventListener('touchend', askGyro, { once: true, passive: true });
+    /* plus de demande d'accès au gyroscope : sans elle, le relief respire doucement ou suit le doigt */
     band.addEventListener('touchstart', e => pt(e), { passive: true });
     band.addEventListener('touchmove', e => pt(e), { passive: true });
     band.addEventListener('touchend', () => { tx = ty = null; }, { passive: true });
