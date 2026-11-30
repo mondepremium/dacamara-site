@@ -4842,7 +4842,7 @@ html body footer.has-tab .fglass, html body footer .fglass { clip-path: inset(ca
       { k: 'series', id: 'meilleur', t: 'VIDÉOS<br>EXPLICATIVES', kind: 'Série', roles: 'écriture, face caméra', eps: [
         { id: 'meilleur', t: 'Le Meilleur des mondes', type: 'Vidéo explicative · Le Meilleur des mondes' },
         { id: 'ultracrepi', t: 'Ultracrépi&shy;darianisme', type: 'Vidéo explicative · Ultracrépidarianisme' },
-        { id: 'tchekhov', t: 'Le fusil de Tchekhov', type: 'Vidéo explicative · Le fusil de Tchekhov', a: 'vulgarisation' } ] },
+        { id: 'tchekhov', t: 'Le fusil de Tchekhov', type: 'Vidéo explicative · Le fusil de Tchekhov', a: 'fusil-de-tchekhov' } ] },
       { k: 'deso', id: 'deso', t: 'PROJET<br>MUSICAL', kind: 'Deso pour le mix · EP vol.1', roles: 'ingé son, prod, paroles, interprétation, enregistrement, clips, DA', go: 'mondepremium.com', href: 'https://mondepremium.com' }
     ];
     const pad = n => String(n).padStart(2, '0');
@@ -5218,7 +5218,7 @@ html body footer.fd-now :is(.fd-peek, .contact, .fd-arrow svg, .fd-arrow .fd-ar,
     veil.addEventListener('wheel', e => e.preventDefault(), { passive: false });
     f.appendChild(w.querySelector('.fd-x'));
     window.showIntro = open;
-    let seen = window.__H0 === 'photos' || window.__H0 === 'showreel' || window.__H0 === 'vulgarisation' || window.__H0 === 'court-metrage' || !!(window.__FP && window.__FP[window.__H0]); try { seen = seen || sessionStorage.getItem('fdc-pop') === '1'; sessionStorage.setItem('fdc-pop', '1'); } catch (_) {}
+    let seen = window.__H0 === 'photos' || window.__H0 === 'showreel' || ['vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(window.__H0) || !!(window.__FP && window.__FP[window.__H0]); try { seen = seen || sessionStorage.getItem('fdc-pop') === '1'; sessionStorage.setItem('fdc-pop', '1'); } catch (_) {}
     if (seen) document.documentElement.classList.remove('fd-first');
     if (!seen) {
       /* arrivée : le tiroir est déjà ouvert, sans animation ; on le recale après le calage du footer par le reste du site */
@@ -5337,10 +5337,11 @@ if (window.__H0 === 'photos') { let n = 0; const t = setInterval(() => { const g
 </script>
 <script>/* lien direct vers le showreel : dacamara.fr/#showreel */
 /* lien direct tapé ou collé alors que le site est déjà ouvert : on recharge pour l'ouvrir comme une première visite */
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['photos', 'showreel', 'vulgarisation', 'court-metrage'].includes(h) || (window.__FP && window.__FP[h])) location.reload(); });
+addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['photos', 'showreel', 'vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(h) || (window.__FP && window.__FP[h])) location.reload(); });
 /* liens directs vers les projets perso : dacamara.fr/#vulgarisation, dacamara.fr/#court-metrage */
 (function () { const D = { vulgarisation: { sel: '.pp-series:last-of-type', f: { id: 'tchekhov', t: 'Le fusil de Tchekhov', type: 'Vidéo explicative · Le fusil de Tchekhov' } },
-  'court-metrage': { sel: '.pp-place', f: { id: 'laplace', t: 'La Place', type: 'Teaser · court métrage La Place' } } }, d = D[window.__H0]; if (!d) return;
+  'fusil-de-tchekhov': null, 'fusil-de-tchekov': null,
+  'court-metrage': { sel: '.pp-place', f: { id: 'laplace', t: 'La Place', type: 'Teaser · court métrage La Place' } } }, d = D[window.__H0] || (window.__H0.indexOf('fusil-de-tch') === 0 && D.vulgarisation); if (!d) return;
   setTimeout(() => { if (window.goToTab) window.goToTab('photo'); const sec = document.getElementById('photo'), sl = sec && (d.sel === '.pp-series:last-of-type' ? [...sec.querySelectorAll('.pp-series')].pop() : sec.querySelector(d.sel));
     setTimeout(() => { if (sl) sec.scrollTo({ top: sl.offsetTop, behavior: 'auto' }); if (window.__vf) window.__vf.open(d.f); try { history.replaceState(null, '', '#' + window.__H0); } catch (_) {} }, 700); }, 1200); })();
 if (window.__H0 === 'showreel') setTimeout(() => { if (window.goToTab) window.goToTab('video'); const v = document.getElementById('video'); if (v) v.scrollTop = 0; setTimeout(() => { const b = document.getElementById('playbtn'); if (b) b.click(); }, 600); }, 1200);
