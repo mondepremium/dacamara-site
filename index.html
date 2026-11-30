@@ -4533,13 +4533,14 @@ html body footer.has-tab .fglass, html body footer .fglass { clip-path: inset(ca
 @media (min-width: 761px) { html body .menu a[data-go], html body .menu li a[data-go] { font-size: clamp(28px, 3.8vw, 50px) !important; } }
 
 </style>
-<script>window.__FV={};window.__FP={allela:'img/2baf196206f7.jpg',amity:'img/a32173d0541c.jpg',bandini:'img/72b8d63a26a3.jpg',newton:'img/fa05d3e41a26.jpg',intervous:'img/4f7ab8eab6a7.jpg',artmetier:'img/e57141265017.jpg',guinguette:'img/4508c4053d73.jpg',baillardran:'img/0a21ae6933d4.jpg',laplace:'img/54131fe5a9ad.jpg',footlocker:'img/9eeddd206010.jpg',economies:'img/d715c1a33808.jpg',deso:'img/ff59c40391f8.jpg',meilleur:'img/c5c0750a9250.jpg',ultracrepi:'img/96e3a628cc08.jpg',tchekhov:'films/tchekhov-poster.jpg',weand:'img/35682d193ae5.jpg'};</script>
+<script>window.__FV={};window.__FP={allela:'img/2baf196206f7.jpg',amity:'img/a32173d0541c.jpg',bandini:'img/72b8d63a26a3.jpg',newton:'img/fa05d3e41a26.jpg',intervous:'img/4f7ab8eab6a7.jpg',artmetier:'img/e57141265017.jpg',guinguette:'img/4508c4053d73.jpg',baillardran:'img/0a21ae6933d4.jpg',laplace:'img/54131fe5a9ad.jpg',footlocker:'img/9eeddd206010.jpg',economies:'img/d715c1a33808.jpg',deso:'img/ff59c40391f8.jpg',meilleur:'img/c5c0750a9250.jpg',ultracrepi:'img/96e3a628cc08.jpg',tchekhov:'films/tchekhov-poster.jpg?v=2',weand:'img/35682d193ae5.jpg'};</script>
 <script>
   /* section vidéo : le showreel, puis les films, un par écran ; on fait défiler dans la section */
   (function () {
-    const P = id => (window.__FP && window.__FP[id]) || 'films/' + id + '-poster.jpg';
+    const VQ = id => { const v = { tchekhov: 2, encore: 2, converse: 2, fin: 2, jambes: 2, meilleur: 2, ultracrepi: 2 }[id]; return v ? '?v=' + v : ''; };
+    const P = id => (window.__FP && window.__FP[id]) || 'films/' + id + '-poster.jpg' + VQ(id);
     /* boucles intégrées : converties en fichiers locaux pour être lues partout, iPhone compris */
-    const LOOP = {}; const B = id => { if (LOOP[id]) return LOOP[id]; const b64 = window.__FV && window.__FV[id]; if (!b64) return 'films/' + id + '-boucle.mp4';
+    const LOOP = {}; const B = id => { if (LOOP[id]) return LOOP[id]; const b64 = window.__FV && window.__FV[id]; if (!b64) return 'films/' + id + '-boucle.mp4' + VQ(id);
       const bin = atob(b64), u = new Uint8Array(bin.length); for (let i = 0; i < bin.length; i++) u[i] = bin.charCodeAt(i);
       return (LOOP[id] = URL.createObjectURL(new Blob([u], { type: 'video/mp4' }))); };
     const FILMS = [
@@ -4582,7 +4583,7 @@ html body footer.has-tab .fglass, html body footer .fglass { clip-path: inset(ca
       const fr = V.querySelector('.nmv-frame'), H = innerHeight - (innerWidth < 760 ? 150 : 130), W = innerWidth - 24;
       let h = H, w = h * 9 / 16; if (w > W) { w = W; h = w * 16 / 9; }
       fr.style.width = w + 'px'; fr.style.height = h + 'px';
-      fr.innerHTML = '<video controls autoplay playsinline poster="' + P(f.id) + '" src="films/' + f.id + '.mp4"></video>';
+      fr.innerHTML = '<video controls autoplay playsinline poster="' + P(f.id) + '" src="films/' + f.id + '.mp4' + VQ(f.id) + '"></video>';
       V.querySelector('.nmv-cap').textContent = f.t + ' · ' + f.type;
       sec.querySelectorAll('.vfilm video').forEach(v => v.pause());
       V.hidden = false; document.body.style.overflow = 'hidden'; requestAnimationFrame(() => V.classList.add('in'));
@@ -4839,11 +4840,11 @@ html body footer.has-tab .fglass, html body footer .fglass { clip-path: inset(ca
         { id: 'converse', t: 'Converse très basse', type: 'Mini-série animée · Converse très basse' },
         { id: 'fin', t: 'Fin', type: 'Mini-série animée · Fin' } ] },
       { k: 'place', id: 'laplace', a: 'court-metrage', t: 'COURT<br>MÉTRAGE', kind: 'La Place · 2<sup>e</sup> place au concours Kino Session', roles: 'scénario, réalisation, production, montage, casting, musique', type: 'Teaser · court métrage La Place', go: '▶ voir le film', href: 'https://www.youtube.com/watch?v=uNDLnMvmRxs&t=30s' },
-      { k: 'deso', id: 'deso', t: 'PROJET<br>MUSICAL', kind: 'Deso pour le mix · EP vol.1', roles: 'ingé son, prod, paroles, interprétation, enregistrement, clips, DA', go: 'mondepremium.com', href: 'https://mondepremium.com' },
       { k: 'series', id: 'meilleur', t: 'VIDÉOS<br>EXPLICATIVES', kind: 'Série', roles: 'écriture, face caméra', eps: [
         { id: 'meilleur', t: 'Le Meilleur des mondes', type: 'Vidéo explicative · Le Meilleur des mondes' },
         { id: 'ultracrepi', t: 'Ultracrépi&shy;darianisme', type: 'Vidéo explicative · Ultracrépidarianisme' },
-        { id: 'tchekhov', t: 'Le fusil de Tchekhov', type: 'Vidéo explicative · Le fusil de Tchekhov', a: 'vulgarisation' } ] }
+        { id: 'tchekhov', t: 'Le fusil de Tchekhov', type: 'Vidéo explicative · Le fusil de Tchekhov', a: 'vulgarisation' } ] },
+      { k: 'deso', id: 'deso', t: 'PROJET<br>MUSICAL', kind: 'Deso pour le mix · EP vol.1', roles: 'ingé son, prod, paroles, interprétation, enregistrement, clips, DA', go: 'mondepremium.com', href: 'https://mondepremium.com' }
     ];
     const pad = n => String(n).padStart(2, '0');
     sec.classList.add('vsnap', 'crlist', 'perso');
@@ -5347,6 +5348,7 @@ if (window.__H0 === 'showreel') setTimeout(() => { if (window.goToTab) window.go
 </script>
 <style>/* épisodes : boutons compacts sur téléphone */
 @media (max-width: 760px) { html body #photo .pp-eps { flex-direction: row !important; flex-wrap: wrap !important; gap: 6px !important; } html body #photo .pp-eps .vf-go.pp-ep { padding: 9px 12px !important; } html body #photo .pp-eps .pp-l { display: none; } }
+html body .vf-go span, html body .vf-go i { color: inherit !important; }
 </style>
 </body>
 </html>
