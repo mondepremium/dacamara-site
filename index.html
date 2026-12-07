@@ -283,8 +283,8 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
   header { gap: 18px; }
   /* eyelogo:end */
   /* reelviewer:start */
-  .rv { position: fixed; inset: 0; z-index: 46; background: #050505; display: grid; place-items: center; padding: 56px 16px 32px; }
-  .rv video { display: block; max-width: 100%; max-height: calc(100vh - 100px); max-height: calc(100svh - 100px); width: auto; height: auto; aspect-ratio: 9 / 16; background: #000; }
+  .rv { position: fixed; inset: 0; z-index: 46; background: #000; display: grid; place-items: center; padding: 52px 2vw 20px; }
+  .rv video { display: block; width: 100%; height: calc(100vh - 72px); height: calc(100svh - 72px); object-fit: contain; background: #000; }   /* le showreel prend toute la place disponible, quel que soit son format */
   .rv .x { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 8px); right: 8px; background: none; border: 0; color: #F4E6C8; cursor: pointer; padding: 14px; font: 200 13px/1 "Lexend", "Helvetica Neue", Arial, sans-serif; letter-spacing: .14em; }
   .rv .x:focus-visible { outline: 1px solid #F4E6C8; }
   /* reelviewer:end */
@@ -2043,8 +2043,21 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
       rv.hidden = false; document.body.style.overflow = 'hidden';
       if (!reduce) rv.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 300, easing: 'ease' });
       v.currentTime = 0; v.play().catch(() => {}); document.getElementById('rvx').focus({ preventScroll: true });
+      /* sur téléphone, le film passe directement en plein écran natif (on peut tourner l'écran) */
+      if (matchMedia('(hover: none) and (pointer: coarse)').matches) {
+        try {
+          if (v.requestFullscreen) v.requestFullscreen().then(() => { try { screen.orientation.lock('landscape').catch(() => {}); } catch (_) {} }).catch(() => {});
+          else if (v.webkitEnterFullscreen) v.webkitEnterFullscreen();
+        } catch (_) {}
+      }
     }
-    function close() { v.pause(); rv.hidden = true; document.body.style.overflow = ''; }
+    function close() {
+      v.pause(); rv.hidden = true; document.body.style.overflow = '';
+      try { if (document.fullscreenElement) document.exitFullscreen().catch(() => {}); screen.orientation && screen.orientation.unlock && screen.orientation.unlock(); } catch (_) {}
+    }
+    /* en sortant du plein écran sur téléphone, on referme aussi le lecteur */
+    document.addEventListener('fullscreenchange', () => { if (!document.fullscreenElement && !rv.hidden && matchMedia('(hover: none) and (pointer: coarse)').matches) close(); });
+    v.addEventListener('webkitendfullscreen', () => { if (!rv.hidden) close(); });
     box.addEventListener('click', open);
     document.getElementById('rvx').onclick = close;
     rv.addEventListener('click', e => { if (e.target === rv) close(); });
