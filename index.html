@@ -1767,7 +1767,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
       </div>
 </div>
 <div class="rv" id="rv" hidden role="dialog" aria-label="Showreel">
-  <video id="reel" src="preview-reel.mp4" playsinline preload="metadata" controls></video>
+  <video id="reel" src="showreel.mp4" playsinline preload="metadata" controls></video>
   <button class="x" id="rvx" type="button">FERMER</button>
 </div>
 <div class="bv" id="bv" hidden role="dialog" aria-label="Book de conception-rédaction">
@@ -2057,8 +2057,8 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
     const vids = [document.getElementById('reel'), document.getElementById('reelpreview')].filter(Boolean);
     if (!vids.length) return;
     const probe = document.createElement('video');
-    const file = probe.canPlayType('video/mp4; codecs="avc1.640028, mp4a.40.2"') ? 'preview-reel.mp4' : 'preview-reel.mp4';
-    vids.forEach(v => { v.src = file; });
+    /* le film complet et l'aperçu au survol sont deux fichiers distincts */
+    vids.forEach(v => { v.src = v.id === 'reel' ? 'showreel.mp4' : 'preview-reel.mp4'; });
     /* si la source est refusée (iPhone notamment), on télécharge une version légère et on la lit depuis la mémoire */
     const rv = document.getElementById('rv'), main = document.getElementById('reel');
     const note = document.createElement('p');
@@ -2068,7 +2068,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
     function loadLight() {
       if (lightUrl) return Promise.resolve(lightUrl);
       if (loading) return loading;
-      loading = fetch('preview-reel.mp4').then(async r => {
+      loading = fetch('showreel.mp4').then(async r => {
         if (!r.ok || !r.body) { const b = await r.blob(); return b; }
         const total = +r.headers.get('content-length') || 0, reader = r.body.getReader(), parts = []; let got = 0;
         for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; if (total) note.textContent = 'chargement ' + Math.round(got / total * 100) + ' %'; }
