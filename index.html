@@ -1585,7 +1585,6 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
       <div class="vf">
       <div class="slot reel reel-link" id="player">
         <img decoding="async" class="cover" id="reelcover" src="img/reel-cover.jpg" alt="Showreel mondepremium">
-        <video class="reel-preview" id="reelpreview" src="preview-reel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <span class="cta cta-reel" aria-hidden="true">voir film</span>
         <button class="play" id="playbtn" type="button" aria-label="Lire le showreel"></button>
       </div>
@@ -4545,6 +4544,14 @@ html body footer.has-tab .fglass, html body footer .fglass { clip-path: inset(ca
 /* menu sur ordi : textes un peu plus petits */
 @media (min-width: 761px) { html body .menu a[data-go], html body .menu li a[data-go] { font-size: clamp(28px, 3.8vw, 50px) !important; } }
 
+/* le showreel est horizontal : sa pochette passe en 16:9, la photo en entier */
+html body #video.reel-as-film .vfilm.vreel { grid-template-columns: minmax(0, 1fr) !important; row-gap: 18px !important; align-content: center !important; }
+html body #video.reel-as-film .vfilm.vreel .vf-media { aspect-ratio: 16 / 9 !important; height: auto !important; width: 100% !important; background-size: cover !important; background-position: center !important; }
+html body #video.reel-as-film .vfilm.vreel .vf-txt { width: 100% !important; }
+@media (max-width: 760px) {
+  html body #video .vf #player.reel { aspect-ratio: 16 / 9 !important; height: auto !important; width: 100% !important; max-height: none !important; }
+  html body #player .cover { width: 100%; height: 100%; object-fit: cover; }
+}
 </style>
 <script>window.__FV={};window.__FP={microtrottoir:'films/microtrottoir-poster.jpg',allela:'img/2baf196206f7.jpg',amity:'img/a32173d0541c.jpg',bandini:'img/72b8d63a26a3.jpg',newton:'img/fa05d3e41a26.jpg',intervous:'img/4f7ab8eab6a7.jpg',artmetier:'img/e57141265017.jpg',guinguette:'img/4508c4053d73.jpg',baillardran:'img/0a21ae6933d4.jpg',laplace:'img/54131fe5a9ad.jpg',footlocker:'img/9eeddd206010.jpg',economies:'img/d715c1a33808.jpg',deso:'img/ff59c40391f8.jpg',meilleur:'img/c5c0750a9250.jpg',ultracrepi:'img/96e3a628cc08.jpg',tchekhov:'films/tchekhov-poster.jpg?v=2',weand:'img/35682d193ae5.jpg'};</script>
 <script>
