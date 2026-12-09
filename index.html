@@ -2542,7 +2542,8 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
     /* construction des médiathèques */
     document.querySelectorAll('.nm[data-set]').forEach(box => {
       const items = MEDIA[box.dataset.set] || []; if (!items.length) return;
-      const cats = [...new Set(items.map(m => m.cat))];
+      const ORD = ['vidéo', 'print', 'photo', 'identité'], rk = c => { const i = ORD.indexOf(c); return i < 0 ? 99 : i; };
+      const cats = [...new Set(items.map(m => m.cat))].sort((a, b) => rk(a) - rk(b));
       const tabs = document.createElement('div'); tabs.className = 'nm-tabs'; const grid = document.createElement('div'); grid.className = 'nm-grid';
       box.appendChild(tabs); box.appendChild(grid);
       function render(cat) {
@@ -2893,21 +2894,22 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
       new ResizeObserver(fitList).observe(labList); setTimeout(fitList, 300);
     }
     /* arrivée sur la section : le premier projet se présente déjà en « voir + » ; le premier geste de la souris sur la liste reprend la main */
-    if (secL && matchMedia('(any-hover: hover)').matches) {
+    if (secL) {
       let was = false, autoT = 0;
       const arm = () => {
-        const on = secL.classList.contains('cur') || !document.body.classList.contains('wheel');
+        const on = secL.classList.contains('cur') || (!document.body.classList.contains('wheel') && !secL.hidden);
         if (on && !was) {
           clearTimeout(autoT);
+          /* arrivée sur Expériences : la fiche Neold s'ouvre d'elle-même */
           autoT = setTimeout(() => {
-            if (items.some(o => o.classList.contains('open') || o.matches(':hover'))) return;
-            prep(items[0]);
-          }, 700);
+            if (items.some(o => o.classList.contains('open'))) return;
+            setOpen(items[0], true); prep(null);
+          }, 450);
         }
         if (!on && was) { clearTimeout(autoT); if (!items.some(o => o.classList.contains('open'))) prep(null); }
         was = on;
       };
-      new MutationObserver(arm).observe(secL, { attributes: true, attributeFilter: ['class'] }); arm();
+      new MutationObserver(arm).observe(secL, { attributes: true, attributeFilter: ['class', 'hidden'] }); arm();
     }
     /* clavier, fiche ouverte : ↑ ↓ changent de projet, Échap ferme */
     addEventListener('keydown', e => {
@@ -5372,5 +5374,30 @@ if (window.__H0 === 'showreel') setTimeout(() => { if (window.goToTab) window.go
 html body .vf-go span, html body .vf-go i { color: inherit !important; }
 html body .vf-go:hover, html body .vf-go:focus-visible { background: var(--ink) !important; color: var(--bg) !important; }
 </style>
+<style>body.ov-on #burger { visibility: hidden !important; pointer-events: none !important; }</style>
+<style>
+  /* onglets des fiches (vidéo, print, photo, identité) : de vrais boutons, pour qu'on voie qu'on peut passer de l'un à l'autre */
+  html body .nm-tabs { gap: 6px !important; flex-wrap: wrap; }
+  html body .nm-tabs button { font: 500 11px/1 var(--mono) !important; letter-spacing: .1em !important; text-transform: uppercase; padding: 8px 11px 7px !important;
+    color: var(--ink) !important; background: transparent !important; border: 1px solid currentColor !important; border-bottom: 1px solid currentColor !important; opacity: .7; transition: opacity .2s, background .2s, color .2s !important; }
+  html body .nm-tabs button:hover { opacity: 1; }
+  html body .nm-tabs button.on { opacity: 1; background: var(--ink) !important; color: #EDEAE3 !important; border-color: var(--ink) !important; }
+  html body .nm-tabs button i { opacity: .6; margin-left: 5px; }
+</style>
+<script>
+  /* croix « fermer » et burger sont au même endroit : tant qu'une visionneuse est ouverte le burger est retiré,
+     et juste après une fermeture il ignore les touchers, pour qu'un même geste n'ouvre pas le menu */
+  (function () {
+    const OV = '#rv:not([hidden]), .nmv:not([hidden]), #bv:not([hidden]), #lb:not([hidden]), #galov:not([hidden])';
+    const sync = () => document.body.classList.toggle('ov-on', !!document.querySelector(OV));
+    new MutationObserver(sync).observe(document.body, { attributes: true, subtree: true, attributeFilter: ['hidden'] }); sync();
+    let until = 0;
+    const CLOSE = '#rvx, .nmv-x, #bvx, #lbx, #galx, .lp-x, .x';
+    ['pointerdown', 'click'].forEach(t => document.addEventListener(t, e => { if (e.target.closest && e.target.closest(CLOSE)) until = performance.now() + 700; }, true));
+    ['pointerdown', 'pointerup', 'touchstart', 'touchend', 'mousedown', 'mouseup', 'click'].forEach(t => document.addEventListener(t, e => {
+      if (performance.now() < until && e.target.closest && e.target.closest('#burger')) { if (e.cancelable) e.preventDefault(); e.stopImmediatePropagation(); }
+    }, { capture: true, passive: false }));
+  })();
+</script>
 </body>
 </html>
