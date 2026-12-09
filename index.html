@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="description" content="Portfolio de François Da Camara, communicant spécialisé dans la création numérique et audiovisuelle : vidéo, motion design, conception-rédaction, photo.">
 <style>body{margin:0}[hidden]:not([hidden=until-found i]){display:none!important}</style>
-<script>window.__H0 = location.hash.slice(1); try { if (sessionStorage.getItem('fdc-pop') !== '1') document.documentElement.classList.add('fd-first'); } catch (e) { document.documentElement.classList.add('fd-first'); }</script>
+<script>window.__ALIAS = { microtrottoir1: 'microtrottoir', microtrottoir2: 'intervous', stickman: 'allela' }; window.__H0 = location.hash.slice(1); window.__H0 = window.__ALIAS[window.__H0] || window.__H0; try { if (sessionStorage.getItem('fdc-pop') !== '1') document.documentElement.classList.add('fd-first'); } catch (e) { document.documentElement.classList.add('fd-first'); }</script>
 <style>html.fd-first footer, html.fd-first .fd-veil { opacity: 0 !important; } html.fd-first body::after { content: ""; position: fixed; inset: 0; z-index: 28; background: #ECE9E2; pointer-events: none; }
 html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; background: #ECE9E2; pointer-events: none; animation: fd-lift .6s ease forwards; } @keyframes fd-lift { to { opacity: 0; } }</style>
 </head>
@@ -1584,7 +1584,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
     <section id="video" data-panel="video">
       <div class="vf">
       <div class="slot reel reel-link" id="player">
-        <img decoding="async" class="cover" id="reelcover" src="img/b1ec1a82cfcc.jpg" alt="Showreel mondepremium">
+        <img decoding="async" class="cover" id="reelcover" src="img/reel-cover.jpg" alt="Showreel mondepremium">
         <video class="reel-preview" id="reelpreview" src="preview-reel.mp4" muted loop playsinline preload="none" aria-hidden="true" tabindex="-1"></video>
         <span class="cta cta-reel" aria-hidden="true">voir film</span>
         <button class="play" id="playbtn" type="button" aria-label="Lire le showreel"></button>
@@ -1767,7 +1767,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
       </div>
 </div>
 <div class="rv" id="rv" hidden role="dialog" aria-label="Showreel">
-  <video id="reel" src="showreel.mp4" playsinline preload="metadata" controls></video>
+  <video id="reel" src="showreel.mp4?v=3" playsinline preload="metadata" controls></video>
   <button class="x" id="rvx" type="button">FERMER</button>
 </div>
 <div class="bv" id="bv" hidden role="dialog" aria-label="Book de conception-rédaction">
@@ -2071,7 +2071,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
     if (!vids.length) return;
     const probe = document.createElement('video');
     /* le film complet et l'aperçu au survol sont deux fichiers distincts */
-    vids.forEach(v => { v.src = v.id === 'reel' ? 'showreel.mp4' : 'preview-reel.mp4'; });
+    vids.forEach(v => { v.src = v.id === 'reel' ? 'showreel.mp4?v=3' : 'preview-reel.mp4'; });
     /* si la source est refusée (iPhone notamment), on télécharge une version légère et on la lit depuis la mémoire */
     const rv = document.getElementById('rv'), main = document.getElementById('reel');
     const note = document.createElement('p');
@@ -2081,7 +2081,7 @@ html.fd-in body::after { content: ""; position: fixed; inset: 0; z-index: 28; ba
     function loadLight() {
       if (lightUrl) return Promise.resolve(lightUrl);
       if (loading) return loading;
-      loading = fetch('showreel.mp4').then(async r => {
+      loading = fetch('showreel.mp4?v=3').then(async r => {
         if (!r.ok || !r.body) { const b = await r.blob(); return b; }
         const total = +r.headers.get('content-length') || 0, reader = r.body.getReader(), parts = []; let got = 0;
         for (;;) { const { done, value } = await reader.read(); if (done) break; parts.push(value); got += value.length; if (total) note.textContent = 'chargement ' + Math.round(got / total * 100) + ' %'; }
@@ -4546,7 +4546,7 @@ html body footer.has-tab .fglass, html body footer .fglass { clip-path: inset(ca
 @media (min-width: 761px) { html body .menu a[data-go], html body .menu li a[data-go] { font-size: clamp(28px, 3.8vw, 50px) !important; } }
 
 </style>
-<script>window.__FV={};window.__FP={allela:'img/2baf196206f7.jpg',amity:'img/a32173d0541c.jpg',bandini:'img/72b8d63a26a3.jpg',newton:'img/fa05d3e41a26.jpg',intervous:'img/4f7ab8eab6a7.jpg',artmetier:'img/e57141265017.jpg',guinguette:'img/4508c4053d73.jpg',baillardran:'img/0a21ae6933d4.jpg',laplace:'img/54131fe5a9ad.jpg',footlocker:'img/9eeddd206010.jpg',economies:'img/d715c1a33808.jpg',deso:'img/ff59c40391f8.jpg',meilleur:'img/c5c0750a9250.jpg',ultracrepi:'img/96e3a628cc08.jpg',tchekhov:'films/tchekhov-poster.jpg?v=2',weand:'img/35682d193ae5.jpg'};</script>
+<script>window.__FV={};window.__FP={microtrottoir:'films/microtrottoir-poster.jpg',allela:'img/2baf196206f7.jpg',amity:'img/a32173d0541c.jpg',bandini:'img/72b8d63a26a3.jpg',newton:'img/fa05d3e41a26.jpg',intervous:'img/4f7ab8eab6a7.jpg',artmetier:'img/e57141265017.jpg',guinguette:'img/4508c4053d73.jpg',baillardran:'img/0a21ae6933d4.jpg',laplace:'img/54131fe5a9ad.jpg',footlocker:'img/9eeddd206010.jpg',economies:'img/d715c1a33808.jpg',deso:'img/ff59c40391f8.jpg',meilleur:'img/c5c0750a9250.jpg',ultracrepi:'img/96e3a628cc08.jpg',tchekhov:'films/tchekhov-poster.jpg?v=2',weand:'img/35682d193ae5.jpg'};</script>
 <script>
   /* section vidéo : le showreel, puis les films, un par écran ; on fait défiler dans la section */
   (function () {
@@ -4564,7 +4564,8 @@ html body footer.has-tab .fglass, html body footer .fglass { clip-path: inset(ca
       { id: 'intervous', t: 'INTERVOUS', type: 'Micro-trottoir · concept de média', roles: ['montage', 'animation du micro-trottoir', 'motion design', 'direction artistique', 'conception-rédaction'] },
       { id: 'artmetier', t: 'ARTS ET MÉTIERS', type: 'Aftermovie · soirée Arts et Métiers', roles: ['cadrage', 'montage'] },
       { id: 'guinguette', t: 'GUINGUETTE DES BASSINS', type: 'Annonce · ouverture d’un bar à Bordeaux (agence Influence)', roles: ['cadrage', 'montage'] },
-      { id: 'baillardran', t: 'BAILLARDRAN', type: 'Réseaux sociaux · canelés, Halloween (agence Influence)', roles: ['concept', 'cadrage', 'montage', 'motion design'] }
+      { id: 'baillardran', t: 'BAILLARDRAN', type: 'Réseaux sociaux · canelés, Halloween (agence Influence)', roles: ['concept', 'cadrage', 'montage', 'motion design'] },
+      { id: 'microtrottoir', t: 'MICRO-TROTTOIR', type: 'Micro-trottoir · l’intelligence artificielle, dans les rues de Bordeaux', roles: ['animation du micro-trottoir', 'montage', 'motion design'] }
     ];
     const sec = document.getElementById('video'), vf = sec && sec.querySelector('.vf'); if (!vf) return;
     sec.classList.add('vsnap');
@@ -5351,7 +5352,7 @@ if (window.__H0 === 'photos') { let n = 0; const t = setInterval(() => { const g
 </script>
 <script>/* lien direct vers le showreel : dacamara.fr/#showreel */
 /* lien direct tapé ou collé alors que le site est déjà ouvert : on recharge pour l'ouvrir comme une première visite */
-addEventListener('hashchange', () => { const h = location.hash.slice(1); if (['photos', 'showreel', 'vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(h) || (window.__FP && window.__FP[h])) location.reload(); });
+addEventListener('hashchange', () => { const h0 = location.hash.slice(1), h = (window.__ALIAS && window.__ALIAS[h0]) || h0; if (['photos', 'showreel', 'vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(h) || (window.__FP && window.__FP[h])) location.reload(); });
 /* liens directs vers les projets perso : dacamara.fr/#vulgarisation, dacamara.fr/#court-metrage */
 (function () { const D = { vulgarisation: { sel: '.pp-series:last-of-type', f: { id: 'tchekhov', t: 'Le fusil de Tchekhov', type: 'Vidéo explicative · Le fusil de Tchekhov' } },
   'fusil-de-tchekhov': null, 'fusil-de-tchekov': null,
