@@ -5241,7 +5241,7 @@ html body footer.fd-now :is(.fd-peek, .contact, .fd-arrow svg, .fd-arrow .fd-ar,
     veil.addEventListener('wheel', e => e.preventDefault(), { passive: false });
     f.appendChild(w.querySelector('.fd-x'));
     window.showIntro = open;
-    let seen = window.__H0 === 'photos' || window.__H0 === 'showreel' || ['vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(window.__H0) || !!(window.__FP && window.__FP[window.__H0]); try { seen = seen || sessionStorage.getItem('fdc-pop') === '1'; sessionStorage.setItem('fdc-pop', '1'); } catch (_) {}
+    let seen = window.__H0 === 'photos' || window.__H0 === 'showreel' || ['neold', 'vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(window.__H0) || !!(window.__FP && window.__FP[window.__H0]); try { seen = seen || sessionStorage.getItem('fdc-pop') === '1'; sessionStorage.setItem('fdc-pop', '1'); } catch (_) {}
     if (seen) document.documentElement.classList.remove('fd-first');
     if (!seen) {
       /* arrivée : le tiroir est déjà ouvert, sans animation ; on le recale après le calage du footer par le reste du site */
@@ -5360,13 +5360,15 @@ if (window.__H0 === 'photos') { let n = 0; const t = setInterval(() => { const g
 </script>
 <script>/* lien direct vers le showreel : dacamara.fr/#showreel */
 /* lien direct tapé ou collé alors que le site est déjà ouvert : on recharge pour l'ouvrir comme une première visite */
-addEventListener('hashchange', () => { const h0 = location.hash.slice(1), h = (window.__ALIAS && window.__ALIAS[h0]) || h0; if (['photos', 'showreel', 'vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(h) || (window.__FP && window.__FP[h])) location.reload(); });
+addEventListener('hashchange', () => { const h0 = location.hash.slice(1), h = (window.__ALIAS && window.__ALIAS[h0]) || h0; if (['photos', 'showreel', 'neold', 'vulgarisation', 'court-metrage', 'fusil-de-tchekhov', 'fusil-de-tchekov'].includes(h) || (window.__FP && window.__FP[h])) location.reload(); });
 /* liens directs vers les projets perso : dacamara.fr/#vulgarisation, dacamara.fr/#court-metrage */
 (function () { const D = { vulgarisation: { sel: '.pp-series:last-of-type', f: { id: 'tchekhov', t: 'Le fusil de Tchekhov', type: 'Vidéo explicative · Le fusil de Tchekhov' } },
   'fusil-de-tchekhov': null, 'fusil-de-tchekov': null,
   'court-metrage': { sel: '.pp-place', f: { id: 'laplace', t: 'La Place', type: 'Teaser · court métrage La Place' } } }, d = D[window.__H0] || (window.__H0.indexOf('fusil-de-tch') === 0 && D.vulgarisation); if (!d) return;
   setTimeout(() => { if (window.goToTab) window.goToTab('photo'); const sec = document.getElementById('photo'), sl = sec && (d.sel === '.pp-series:last-of-type' ? [...sec.querySelectorAll('.pp-series')].pop() : sec.querySelector(d.sel));
     setTimeout(() => { if (sl) sec.scrollTo({ top: sl.offsetTop, behavior: 'auto' }); if (window.__vf) window.__vf.open(d.f); try { history.replaceState(null, '', '#' + window.__H0); } catch (_) {} }, 700); }, 1200); })();
+/* lien direct : dacamara.fr/#neold ouvre Expériences, fiche Neold dépliée */
+if (window.__H0 === 'neold') setTimeout(() => { if (window.goToTab) window.goToTab('laboratoire'); setTimeout(() => { const li = document.getElementById('p-neold'); if (li && !li.classList.contains('open')) { const h = li.querySelector('.lp-head'); if (h) h.click(); } }, 900); }, 1200);
 if (window.__H0 === 'showreel') setTimeout(() => { if (window.goToTab) window.goToTab('video'); const v = document.getElementById('video'); if (v) v.scrollTop = 0; setTimeout(() => { const b = document.getElementById('playbtn'); if (b) b.click(); }, 600); }, 1200);
 </script>
 <style>/* épisodes : boutons compacts sur téléphone */
@@ -5375,6 +5377,17 @@ html body .vf-go span, html body .vf-go i { color: inherit !important; }
 html body .vf-go:hover, html body .vf-go:focus-visible { background: var(--ink) !important; color: var(--bg) !important; }
 </style>
 <style>body.ov-on #burger { visibility: hidden !important; pointer-events: none !important; }</style>
+<style>
+  /* curseur blanc sur le showreel (lecteur ouvert, ou survol de sa pochette) et dans les visionneuses sombres */
+  html.cc body.ov-on .cur-dot, html.cc.cur-w body .cur-dot { background: #fff !important; }
+  html.cc body.ov-on .cur-ring, html.cc.cur-w body .cur-ring { border-color: rgba(255,255,255,.85) !important; }
+</style>
+<script>
+  (function () {
+    const SEL = '#player, #video .vreel .vf-media';
+    document.addEventListener('mouseover', e => document.documentElement.classList.toggle('cur-w', !!(e.target.closest && e.target.closest(SEL))), { passive: true });
+  })();
+</script>
 <style>
   /* onglets des fiches (vidéo, print, photo, identité) : de vrais boutons, pour qu'on voie qu'on peut passer de l'un à l'autre */
   html body .nm-tabs { gap: 6px !important; flex-wrap: wrap; }
